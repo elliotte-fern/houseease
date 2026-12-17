@@ -142,3 +142,29 @@ a, .btn, summary { touch-action: manipulation; -webkit-tap-highlight-color: tran
   .panel p { font-size: var(--text-md); }
   .photo__note { right: var(--space-md); left: var(--space-md); top: var(--space-md); max-width: none; }
 }
+
+/* service drawings */
+.services li { grid-template-columns: 72px minmax(0, 1fr); align-items: start; }
+.tile { display: grid; place-items: center; width: 72px; height: 72px; border-radius: var(--radius-inner); background: var(--color-paper-2); color: var(--color-accent); }
+.services .ill { width: 56px; height: 56px; margin: 0; }
+.ill .a { fill: var(--color-gold-soft); }
+.ill .a-stroke { stroke: var(--color-gold); }
+.ill .s { fill: var(--color-card); }
+
+/* coverage map */
+.areas-wrap { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; }
+.areas-wrap .areas { margin-top: var(--space-xl); }
+.map-wrap { margin: 0; }
+.map { height: 480px; border-radius: var(--radius-card); background: var(--color-paper-2); z-index: var(--z-base); }
+.map .leaflet-tile-pane { filter: grayscale(0.85) sepia(0.25) brightness(1.04) contrast(0.92); }
+.map .cov { stroke: var(--color-accent); fill: var(--color-accent); fill-opacity: 0.12; }
+.map .pin { stroke: var(--color-card); fill: var(--color-gold); fill-opacity: 1; }
+.map .map-label { background: var(--color-card); color: var(--color-ink); border: 0; border-radius: var(--radius-input); box-shadow: var(--shadow-card); font: 500 var(--text-sm)/1 var(--font-body); padding: var(--space-xs) var(--space-sm); }
+.map .map-label::before { display: none; }
+.map .leaflet-control-attribution { font-size: var(--text-xs); background: color-mix(in oklab, var(--color-card) 85%, transparent); }
+.map .leaflet-bar a { color: var(--color-ink); }
+.map-note { margin-top: var(--space-sm); font-size: var(--text-sm); color: var(--color-ink-2); }
+@media (max-width: 60rem) { .map { height: 400px; } }
+@media (max-width: 44rem) { .map { height: 340px; } .services li { grid-template-columns: 56px minmax(0, 1fr); } .tile { width: 56px; height: 56px; } .services .ill { width: 44px; height: 44px; } }
+.map .leaflet-bar a { width: 44px; height: 44px; line-height: 44px; font-size: var(--text-lg); }
+@media (max-width: 60rem) { .areas-wrap { grid-template-columns: minmax(0, 1fr); } }

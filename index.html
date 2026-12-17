@@ -13,6 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400&amp;family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous" referrerpolicy="no-referrer">
 <link rel="stylesheet" href="css/site.css">
 </head>
 <body>
@@ -74,12 +75,48 @@
 <div class="container">
 <div class="section__head"><h2 id="services-h">Everything a rental unit needs</h2></div>
 <ul class="services">
-<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 11h7l1 10H7z"></path><path d="M10 11V7h4v4"></path><path d="M14 8h3l3-3"></path></svg><div><h3>Cleaning for leasing</h3><p>Thorough cleaning that gets a unit photo-ready and viewing-ready before it goes on the market.</p></div></li>
-<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"></path><path d="M5 10v10h14V10"></path><path d="M10 20v-6h4v6"></path></svg><div><h3>Housekeeping</h3><p>Regular upkeep so the home stays clean and well looked after, for owners and tenants alike.</p></div></li>
-<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h13v10H3z"></path><path d="M16 10h3l2 3v4h-5"></path><circle cx="7" cy="18" r="1.6"></circle><circle cx="17.5" cy="18" r="1.6"></circle></svg><div><h3>Move-in and move-out prep</h3><p>Get the unit ready for a new tenant, or restored and handed back after one leaves.</p></div></li>
-<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"></path></svg><div><h3>Minor home repairs</h3><p>Small fixes around the home taken care of, so little problems don’t hold up a tenancy.</p></div></li>
-<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18v-6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v6"></path><path d="M6 10V7a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v3"></path><path d="M3 18h18"></path><path d="M5 18v2M19 18v2"></path></svg><div><h3>Furnishing and decorating</h3><p>Turn a new, empty house into a furnished, attractive home that’s ready to lease.</p></div></li>
-<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"></rect><path d="M9 8h6M9 12h6M9 16h4"></path></svg><div><h3>Leasing management</h3><p>An add-on for owners who want help managing their unit’s leasing.</p></div></li>
+<li><div class="tile"><svg class="ill" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<rect class="s" x="18" y="28" width="22" height="28" rx="5"/>
+<path d="M22 28v-8h10v8"/>
+<path d="M32 22h7l5-5"/>
+<path d="M27 20v-4h-6"/>
+<path d="M18 38h22"/>
+<circle class="a" cx="50" cy="16" r="1.8" stroke="none"/>
+<circle class="a" cx="54" cy="22" r="1.4" stroke="none"/>
+<circle class="a" cx="49" cy="25" r="1.2" stroke="none"/>
+<path d="M14 56h30"/></svg></div><div><h3>Cleaning for leasing</h3><p>Thorough cleaning that gets a unit photo-ready and viewing-ready before it goes on the market.</p></div></li>
+<li><div class="tile"><svg class="ill" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<rect class="s" x="12" y="40" width="34" height="10" rx="3"/>
+<rect x="15" y="30" width="30" height="10" rx="3"/>
+<rect class="a" x="18" y="20" width="26" height="10" rx="3" stroke="none"/>
+<rect x="18" y="20" width="26" height="10" rx="3"/>
+<path d="M12 56h40"/>
+<path d="M50 56V36"/><path d="M50 40c0-6 6-8 6-12M50 46c0-4-5-6-5-10"/></svg></div><div><h3>Housekeeping</h3><p>Regular upkeep so the home stays clean and well looked after, for owners and tenants alike.</p></div></li>
+<li><div class="tile"><svg class="ill" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path class="s" d="M14 28l18-8 18 8v22l-18 8-18-8z"/>
+<path d="M14 28l18 8 18-8"/><path d="M32 36v22"/>
+<path d="M14 28l-4-6 18-8 4 6M50 28l4-6-18-8-4 6"/>
+<path class="a" d="M23 32.2l18-7.6 2.6 1.2-18 7.8z" stroke="none"/>
+<path d="M38 46l6-2.6"/></svg></div><div><h3>Move-in and move-out prep</h3><p>Get the unit ready for a new tenant, or restored and handed back after one leaves.</p></div></li>
+<li><div class="tile"><svg class="ill" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<rect class="s" x="10" y="28" width="44" height="24" rx="4"/>
+<path d="M10 38h44"/>
+<path class="a-stroke" d="M24 28v-5a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v5" stroke-width="3"/>
+<rect x="28" y="35" width="8" height="6" rx="1.5"/>
+<path d="M10 56h44"/></svg></div><div><h3>Minor home repairs</h3><p>Small fixes around the home taken care of, so little problems don’t hold up a tenancy.</p></div></li>
+<li><div class="tile"><svg class="ill" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path class="s" d="M10 36a4 4 0 0 1 8 0v4h20v-4a4 4 0 0 1 8 0v12H10z"/>
+<path d="M14 32v-6a4 4 0 0 1 4-4h20a4 4 0 0 1 4 4v6"/>
+<path d="M10 48h36M14 48v6M42 48v6"/>
+<path class="a" d="M48 14h10l-3 9h-4z" stroke="none"/>
+<path d="M48 14h10l-3 9h-4z"/><path d="M53 23v31M49 54h8"/></svg></div><div><h3>Furnishing and decorating</h3><p>Turn a new, empty house into a furnished, attractive home that’s ready to lease.</p></div></li>
+<li><div class="tile"><svg class="ill" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<rect class="s" x="10" y="10" width="28" height="38" rx="4"/>
+<path d="M18 10v-3h12v3"/><path d="M16 22h16M16 29h16M16 36h10"/>
+<circle cx="40" cy="48" r="7"/><circle cx="40" cy="48" r="2.2"/>
+<path d="M47 48h12M54 48v4M58 48v3"/>
+<rect class="a" x="27" y="50" width="8" height="10" rx="2" transform="rotate(-25 31 55)" stroke="none"/>
+<path d="M33.5 49.5l1.6 1.2"/></svg></div><div><h3>Leasing management</h3><p>An add-on for owners who want help managing their unit’s leasing.</p></div></li>
 </ul>
 <p class="note">All services priced by quotation, based on your unit and needs.</p>
 </div>
@@ -96,12 +133,18 @@
 </div>
 </section>
 
-<section class="section section--last" id="areas" aria-labelledby="areas-h">
+<section class="section" id="areas" aria-labelledby="areas-h">
 <div class="container areas-wrap">
+<div>
 <div class="section__head"><h2 id="areas-h">Serving central Kuala Lumpur</h2><p>Not sure if your area is covered? Send us a message and ask.</p></div>
 <ul class="areas">
 <li>KLCC</li><li>Mont Kiara</li><li>Bangsar</li><li>Bangsar South</li><li>Seputeh</li><li>Damansara Heights</li>
 </ul>
+</div>
+<figure class="map-wrap">
+<div id="coverage-map" class="map" role="img" aria-label="Map of central Kuala Lumpur with a shaded circle around each of the six areas House Ease covers" hidden></div>
+<figcaption class="map-note">Each circle shows about 1.5 km around the area we serve</figcaption>
+</figure>
 </div>
 </section>
 
@@ -141,5 +184,33 @@
 </footer>
 <script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
 document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script>
+(() => {
+  const el = document.getElementById('coverage-map');
+  if (!el || !window.L) return;
+  el.hidden = false;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const map = L.map(el, { scrollWheelZoom: false, dragging: !L.Browser.mobile, tap: false, zoomAnimation: !still, fadeAnimation: !still, markerZoomAnimation: !still, attributionControl: true });
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(map);
+  const areas = [
+    ['KLCC', 3.1579, 101.7116, 'right'],
+    ['Mont Kiara', 3.1717, 101.6512, 'top'],
+    ['Damansara Heights', 3.1502, 101.6583, 'left'],
+    ['Bangsar', 3.1316, 101.6708, 'top'],
+    ['Bangsar South', 3.1110, 101.6664, 'left'],
+    ['Seputeh', 3.1153, 101.6834, 'right'],
+  ];
+  map.setView([3.142, 101.685], 13);
+  const roomy = el.clientWidth > 560;
+  const group = L.featureGroup().addTo(map);
+  areas.forEach(([name, lat, lng, dir]) => {
+    L.circle([lat, lng], { radius: 1500, className: 'cov', weight: 1.5 }).addTo(group);
+    L.circleMarker([lat, lng], { radius: 5, className: 'pin', weight: 2 }).addTo(group)
+      .bindTooltip(name, { permanent: roomy, direction: dir, className: 'map-label', offset: dir === 'top' ? [0, -6] : dir === 'left' ? [-6, 0] : [6, 0] });
+  });
+  map.fitBounds(group.getBounds(), { padding: [24, 24] });
+})();
+</script>
 </body>
 </html>
